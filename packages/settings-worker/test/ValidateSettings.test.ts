@@ -11,7 +11,7 @@ test.skip('validateSettings converts SettingItem to DisplaySettingItem with vali
       heading: 'Test Setting 1',
       id: 'test1',
       type: SettingItemType.String,
-      validate: (value: any) => (value === 'valid value' ? '' : 'Invalid value'),
+      validate: (value: unknown) => (value === 'valid value' ? '' : 'Invalid value'),
       value: 'valid value',
     },
     {
@@ -20,7 +20,7 @@ test.skip('validateSettings converts SettingItem to DisplaySettingItem with vali
       heading: 'Test Setting 2',
       id: 'test2',
       type: SettingItemType.Number,
-      validate: (value: any) => (value < 0 ? 'Must be positive' : ''),
+      validate: (value: unknown) => (typeof value === 'number' && value < 0 ? 'Must be positive' : ''),
       value: -5,
     },
   ]

@@ -22,7 +22,7 @@ test('validateSetting returns error message when validate function returns error
     heading: 'Test Setting',
     id: 'test',
     type: 2,
-    validate: (value: any) => {
+    validate: (value: unknown) => {
       if (value === 'invalid value') {
         return 'Invalid value provided'
       }
@@ -41,7 +41,7 @@ test('validateSetting returns empty string when validate function returns empty 
     heading: 'Test Setting',
     id: 'test',
     type: 2,
-    validate: (value: any) => {
+    validate: (value: unknown) => {
       if (value === 'invalid value') {
         return 'Invalid value provided'
       }

@@ -12,6 +12,6 @@ export interface SettingItem {
   readonly minimum?: number
   readonly options?: readonly SettingItemOption[]
   readonly type: number
-  readonly validate?: (value: any) => string // TODO add defaultValue property
-  readonly value: any // TODO support different value types
+  readonly validate?: (value: unknown) => string // TODO add defaultValue property
+  readonly value: unknown
 }

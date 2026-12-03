@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.search-no-items-found'
+export const name = 'settings-search-no-items-found'
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {
   // arrange

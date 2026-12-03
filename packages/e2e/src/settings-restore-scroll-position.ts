@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.restore-scroll-position'
+export const name = 'settings-restore-scroll-position'
 
+// Requires a settings view that persists scroll position across closing and reopening the editor.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, Main, SettingsView }) => {

@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.applications-telemetry'
+export const name = 'settings-applications-telemetry'
 
+// Requires desktop application preferences to populate the Applications tab.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {

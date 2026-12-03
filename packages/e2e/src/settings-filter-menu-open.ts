@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.filter-menu-open'
+export const name = 'settings-filter-menu-open'
 
+// Requires the full settings filter button and its context menu handler.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator, SettingsView }) => {

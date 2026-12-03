@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.select-text-editor'
+export const name = 'settings-select-workbench'
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {
   // arrange
