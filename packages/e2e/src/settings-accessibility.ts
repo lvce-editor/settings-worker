@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.accessibility'
+export const name = 'settings-accessibility'
 
+// This scenario still targets the legacy settings search input and tab markup.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {

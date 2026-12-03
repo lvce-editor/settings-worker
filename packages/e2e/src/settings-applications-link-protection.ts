@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.applications-link-protection'
+export const name = 'settings-applications-link-protection'
 
+// Requires desktop application preferences to populate the Applications tab.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {

@@ -1,1 +1,1 @@
-export type Preferences = Readonly<Record<string, any>>
+export type Preferences = Readonly<Record<string, unknown>>

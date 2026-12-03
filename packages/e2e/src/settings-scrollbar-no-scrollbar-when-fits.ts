@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.scrollbar-no-scrollbar-when-fits'
+export const name = 'settings-scrollbar-no-scrollbar-when-fits'
 
+// Requires a settings view fixture where the search renders one item in a fixed-height viewport.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {

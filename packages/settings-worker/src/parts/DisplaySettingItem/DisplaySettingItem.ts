@@ -13,5 +13,5 @@ export interface DisplaySettingItem {
   readonly isModified: boolean
   readonly options?: readonly DisplaySettingItemOption[]
   readonly type: number
-  readonly value: any
+  readonly value: unknown
 }
