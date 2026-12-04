@@ -6,7 +6,7 @@ import * as SchemaErrors from '../SchemaErrors/SchemaErrors.ts'
 
 export const getSchemaErrors = async (): Promise<readonly SchemaError[]> => {
   try {
-    const extensions = (await ExtensionManagementWorker.invoke('Extensions.getAllExtensions', '', 0)) as readonly ExtensionManifest[]
+    const extensions = (await ExtensionManagementWorker.getAllExtensions('', 0)) as readonly ExtensionManifest[]
     const { errors } = getExtensionSettingItemsWithErrors(extensions)
     return [...SchemaErrors.get(), ...errors]
   } catch {
