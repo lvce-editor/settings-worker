@@ -4,6 +4,6 @@ import type { SettingItem } from '../SettingItem/SettingItem.ts'
 import { getExtensionSettingItems } from '../GetExtensionSettingItems/GetExtensionSettingItems.ts'
 
 export const loadExtensionSettingItems = async (): Promise<readonly SettingItem[]> => {
-  const extensions = (await ExtensionManagementWorker.invoke('Extensions.getAllExtensions', '', 0)) as readonly ExtensionManifest[]
+  const extensions = (await ExtensionManagementWorker.getAllExtensions('', 0)) as readonly ExtensionManifest[]
   return getExtensionSettingItems(extensions)
 }
