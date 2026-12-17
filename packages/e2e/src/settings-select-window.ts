@@ -2,12 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'settings-select-window'
 
-export const test: Test = async ({ Command, expect, Locator, SettingsView }) => {
+export const test: Test = async ({ expect, Locator, SettingsView }) => {
   // arrange
   await SettingsView.show()
 
   // act
-  await Command.execute('Settings.handleClickTab', 'window')
+  await SettingsView.selectTab('window')
 
   // assert
   const heading = Locator('.SettingsContentHeading')
