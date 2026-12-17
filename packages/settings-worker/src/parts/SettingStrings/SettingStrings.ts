@@ -202,7 +202,7 @@ export const noSettingsMatching = (searchTerm: string): string => {
 }
 
 export const matchingSettings = (count: number): string => {
-  return I18NString.i18nString(UiStrings.MatchingSettings, { PH1: count.toString() })
+  return I18NString.i18nString(UiStrings.MatchingSettings, { PH1: String(count) })
 }
 
 // Text Editor Settings
