@@ -5,7 +5,7 @@ import { loadExtensionSettingItems } from '../src/parts/LoadExtensionSettingItem
 test('loads extension manifests from the extension management worker', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
     'Extensions.getAllExtensions': (...args: readonly unknown[]) => {
-      expect(args).toEqual(['', 0])
+      expect(args).toStrictEqual(['', 0])
       return [
         {
           configuration: {
@@ -21,7 +21,7 @@ test('loads extension manifests from the extension management worker', async () 
     },
   })
 
-  await expect(loadExtensionSettingItems()).resolves.toEqual([
+  await expect(loadExtensionSettingItems()).resolves.toStrictEqual([
     {
       category: 'extensions',
       description: 'Test path.',
@@ -34,5 +34,5 @@ test('loads extension manifests from the extension management worker', async () 
       value: '/test',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', 0]])
 })

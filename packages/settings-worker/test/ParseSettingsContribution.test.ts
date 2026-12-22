@@ -65,8 +65,8 @@ test('parseSettingsContribution preserves object settings alongside other contri
     value: { 'github.com': 'https://github.com' },
   }
   const settings = parseSettingsContribution([remoteHosts, createSetting('number')])
-  expect(settings).toEqual([
-    { ...remoteHosts, type: SettingItemType.Object },
-    { ...createSetting('number'), type: SettingItemType.Number },
+  expect(settings).toStrictEqual([
+    { ...remoteHosts, maximum: undefined, minimum: undefined, options: undefined, type: SettingItemType.Object, validate: undefined },
+    { ...createSetting('number'), maximum: undefined, minimum: undefined, options: undefined, type: SettingItemType.Number, validate: undefined },
   ])
 })

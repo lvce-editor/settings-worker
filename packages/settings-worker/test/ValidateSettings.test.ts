@@ -31,7 +31,7 @@ test.skip('validateSettings converts SettingItem to DisplaySettingItem with vali
   expect(result).toHaveLength(2)
 
   // Check first item (valid, modified)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     category: 'test',
     description: 'Test description 1',
     errorMessage: '',
@@ -45,7 +45,7 @@ test.skip('validateSettings converts SettingItem to DisplaySettingItem with vali
   })
 
   // Check second item (invalid, not modified)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     category: 'test',
     description: 'Test description 2',
     errorMessage: 'Must be positive',
@@ -75,7 +75,7 @@ test('validateSettings handles items without validation functions', () => {
   const result = validateSettings(items, preferences, preferences)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     category: 'test',
     description: 'Test description',
     errorMessage: '',

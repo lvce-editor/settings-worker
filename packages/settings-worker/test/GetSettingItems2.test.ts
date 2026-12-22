@@ -11,7 +11,7 @@ test('returns serializable settings with stable validation ids', async () => {
   const items = await getSettingItems2()
 
   expect(items.length).toBeGreaterThan(0)
-  expect(items.map((item) => item.validationId)).toEqual(items.map((_, index) => index + 1))
+  expect(items.map((item) => item.validationId)).toStrictEqual(items.map((_, index) => index + 1))
   expect(items.every((item) => !('validate' in item))).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', 0]])
 })

@@ -40,15 +40,15 @@ test('reports malformed built-in entries while preserving valid siblings', async
   await initialize('https://example.com/index.json')
 
   const { getSettingItems } = await import('../src/parts/GetSettingItems/GetSettingItems.ts')
-  await expect(getSettingItems()).resolves.toEqual(expect.arrayContaining([expect.objectContaining({ id: 'valid.setting' })]))
-  expect(await getSchemaErrors()).toEqual([
+  await expect(getSettingItems()).resolves.toStrictEqual(expect.arrayContaining([expect.objectContaining({ id: 'valid.setting' })]))
+  expect(await getSchemaErrors()).toStrictEqual([
     {
       id: 'invalid.setting',
       message: 'setting invalid.setting has unknown type not-a-setting-type',
       source: 'https://example.com/settings.json',
     },
   ])
-  expect(extensionManagementMockRpc.invocations).toEqual([
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([
     ['Extensions.getAllExtensions', '', 0],
     ['Extensions.getAllExtensions', '', 0],
   ])
@@ -71,12 +71,12 @@ test('reports malformed extension settings', async () => {
 
   await initialize('https://example.com/index.json')
 
-  expect(await getSchemaErrors()).toEqual([
+  expect(await getSchemaErrors()).toStrictEqual([
     {
       id: 'broken.setting',
       message: 'setting type must be one of array, boolean, integer, number, object, or string',
       source: 'Broken Extension',
     },
   ])
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', 0]])
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', 0]])
 })

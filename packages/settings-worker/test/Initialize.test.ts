@@ -61,9 +61,9 @@ test('initialize loads settings contributions', async () => {
   expect(fetchSpy).toHaveBeenNthCalledWith(2, 'https://example.com/builtin-settings/editor-worker.json')
   expect(fetchSpy).toHaveBeenNthCalledWith(3, 'https://example.com/builtin-settings/explorer-view.json')
   const items = await getSettingItems()
-  expect(items.slice(0, 2).map((item) => item.id)).toEqual(['editor.fontSize', 'explorer.useChevrons'])
+  expect(items.slice(0, 2).map((item) => item.id)).toStrictEqual(['editor.fontSize', 'explorer.useChevrons'])
   expect(items.some((item) => item.id === 'test.enabled')).toBe(true)
-  expect(extensionManagementMockRpc.invocations).toEqual([['Extensions.getAllExtensions', '', 0]])
+  expect(extensionManagementMockRpc.invocations).toStrictEqual([['Extensions.getAllExtensions', '', 0]])
   expect(items[0].validate?.(9)).toBe('editor.fontSize must be at least 10')
   expect(items[0].validate?.(101)).toBe('editor.fontSize must not be greater than 100')
 })
@@ -85,7 +85,7 @@ test('initialize reports duplicate setting ids without rejecting valid settings'
     .mockImplementation(async () => Response.json(contribution))
 
   await initialize('https://example.com/index.json')
-  expect(await getSchemaErrors()).toEqual([
+  expect(await getSchemaErrors()).toStrictEqual([
     {
       id: 'test.setting',
       message: 'Duplicate setting contribution: test.setting',
