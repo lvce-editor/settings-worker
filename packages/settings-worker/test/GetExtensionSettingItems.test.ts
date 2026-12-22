@@ -28,7 +28,7 @@ test('converts supported extension configuration entries to settings items', () 
     },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       category: 'extensions',
       description: 'Enable the extension.',
@@ -82,7 +82,7 @@ test('uses safe defaults and ignores malformed or unsupported entries', () => {
     { configuration: [] },
   ])
 
-  expect(result.map(({ heading, id, value }) => ({ heading, id, value }))).toEqual([
+  expect(result.map(({ heading, id, value }) => ({ heading, id, value }))).toStrictEqual([
     { heading: 'Boolean', id: 'test.boolean', value: false },
     { heading: 'Number', id: 'test.number', value: 0 },
     { heading: 'Object', id: 'test.object', value: '' },

@@ -4,7 +4,7 @@ import { getTabs } from '../src/parts/GetTabs/GetTabs.ts'
 test('getTabs should return the correct array of tab objects', () => {
   const result = getTabs()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'text-editor', label: 'Text Editor', selected: true },
     { id: 'explorer', label: 'Explorer', selected: false },
     { id: 'search', label: 'Search', selected: false },
