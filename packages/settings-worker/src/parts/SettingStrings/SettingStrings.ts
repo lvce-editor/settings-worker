@@ -93,6 +93,14 @@ export const formatOnSaveDescription = (): string => {
   return I18NString.i18nString(UiStrings.FormatOnSaveDescription)
 }
 
+export const formatSettingsJson = (): string => {
+  return I18NString.i18nString(UiStrings.FormatSettingsJson)
+}
+
+export const formatSettingsJsonDescription = (): string => {
+  return I18NString.i18nString(UiStrings.FormatSettingsJsonDescription)
+}
+
 export const numberValue = (): string => {
   return I18NString.i18nString(UiStrings.NumberValue)
 }

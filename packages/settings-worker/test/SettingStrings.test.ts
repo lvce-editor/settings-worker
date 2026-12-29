@@ -215,3 +215,13 @@ test('noSettingsMatching returns correct string with mixed content', () => {
   const result = SettingStrings.noSettingsMatching('Test123@#$%')
   expect(result).toBe('No settings matching "Test123@#$%" found')
 })
+
+test('formatSettingsJson returns expected i18n string', () => {
+  const result = SettingStrings.formatSettingsJson()
+  expect(result).toBe('Format settings.json')
+})
+
+test('formatSettingsJsonDescription returns expected i18n string', () => {
+  const result = SettingStrings.formatSettingsJsonDescription()
+  expect(result).toBe('Format the settings file with Prettier using two-space indentation. Prettier configuration files are never used for it.')
+})

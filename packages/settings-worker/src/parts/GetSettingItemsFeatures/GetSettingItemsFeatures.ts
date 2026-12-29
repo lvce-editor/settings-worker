@@ -22,6 +22,14 @@ export const getSettingItemsFeatures = (): readonly SettingItem[] => {
       value: 'false',
     },
     {
+      category: InputName.FeaturesTab,
+      description: SettingStrings.formatSettingsJsonDescription(),
+      heading: SettingStrings.formatSettingsJson(),
+      id: 'prettier.formatSettingsJson',
+      type: SettingItemType.Boolean,
+      value: 'true',
+    },
+    {
       category: InputName.TextEditorTab,
       description: SettingStrings.selectedTextOccurrenceMatchingDescription(),
       heading: SettingStrings.selectedTextOccurrenceMatching(),
